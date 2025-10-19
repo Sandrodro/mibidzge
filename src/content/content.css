@@ -1,0 +1,192 @@
+/**
+ * Styles for modified content in Mibidzge extension
+ */
+
+/* Modified text styling */
+.mibidzge-modified {
+  color: #3b82f6 !important;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.mibidzge-modified:hover {
+  color: #2563eb !important;
+  background-color: rgba(59, 130, 246, 0.1);
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+/* Image wrapper for modified images */
+.mibidzge-image-wrapper {
+  position: relative !important;
+  display: inline-block !important;
+}
+
+/* Loading overlay for images */
+.mibidzge-loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+
+/* Loading spinner */
+.mibidzge-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: mibidzge-spin 1s linear infinite;
+}
+
+@keyframes mibidzge-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Loading text */
+.mibidzge-loading-text {
+  color: white;
+  font-size: 14px;
+  margin-top: 12px;
+  font-weight: 500;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Loading state for images */
+.mibidzge-image-loading {
+  filter: brightness(0.7);
+  transition: filter 0.3s ease;
+}
+
+/* Modified image class */
+.mibidzge-modified-image {
+  border: 2px solid #3b82f6;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.1);
+}
+
+/* Modification indicator (badge on image) */
+.mibidzge-indicator {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  /*background-color: rgba(59, 130, 246, 0.9);*/
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 1001;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.mibidzge-indicator:hover {
+  transform: scale(1.1);
+}
+
+/* Error message */
+.mibidzge-error {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  background-color: rgba(239, 68, 68, 0.95);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  text-align: center;
+  z-index: 1002;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  animation: mibidzge-fade-in 0.3s ease;
+}
+
+@keyframes mibidzge-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tooltip for modified text (uses title attribute, but we can enhance) */
+.mibidzge-modified::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+    width: 400px;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: wrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  margin-bottom: 8px;
+  z-index: 10000;
+  font-weight: normal;
+}
+
+.mibidzge-modified:hover::after {
+  opacity: 1;
+}
+
+/* Tooltip arrow */
+.mibidzge-modified::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  margin-bottom: 2px;
+  z-index: 10000;
+}
+
+.mibidzge-modified:hover::before {
+  opacity: 1;
+}
+
+/* Ensure wrapper doesn't break layout */
+.mibidzge-image-wrapper img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .mibidzge-modified {
+    color: #60a5fa !important;
+  }
+
+  .mibidzge-modified:hover {
+    color: #93c5fd !important;
+    background-color: rgba(96, 165, 250, 0.15);
+  }
+}

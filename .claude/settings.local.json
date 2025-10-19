@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install -D tailwindcss postcss autoprefixer)",
+      "Bash(npx tailwindcss init -p)",
+      "Bash(npm install openai)",
+      "Bash(npm run build)",
+      "Bash(npm install -D @tailwindcss/postcss)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
